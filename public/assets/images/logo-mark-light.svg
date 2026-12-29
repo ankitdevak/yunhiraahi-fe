@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">YunHiRaahi YR mountain and river mark, light version</title>
+  <desc id="desc">The original YR monogram and rising sun above the original mountain range, with a flying eagle and subtle reflections of the eagle, sun, YR monogram and mountains in the horizontal river.</desc>
+  <defs><clipPath id="mark"><circle cx="500" cy="500" r="438"/></clipPath><path id="eagle" d="M60 25C48 21 38 12 28 1 29 12 35 20 42 26 28 22 16 20 2 24 14 25 24 29 34 35L49 32 60 43 71 32 86 35C96 29 106 25 118 24 104 20 92 22 78 26 85 20 91 12 92 1 82 12 72 21 60 25Z"/></defs>
+  <circle cx="500" cy="500" r="480" fill="#fbf5eb"/>
+  <circle cx="500" cy="500" r="452" fill="none" stroke="#092b20" stroke-width="7"/>
+  <circle cx="500" cy="500" r="434" fill="none" stroke="#dc6a2c" stroke-width="3"/>
+  <g clip-path="url(#mark)">
+    <circle cx="560" cy="245" r="112" fill="#dc6a2c"/>
+    <use href="#eagle" transform="translate(640 145) scale(.85)" fill="#092b20"/>
+    <g stroke="#fbf5eb" stroke-width="3" opacity=".5"><path d="M470 151l26-12m116 18 21-13M446 182l17-8m170 36 16-5M451 286l-18 8m234-73 15-3M493 348l-7 14m125-34 12 12"/></g>
+    <text x="500" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="278" font-weight="700" letter-spacing="-32" fill="#092b20">YR</text>
+    <g transform="translate(500 500) scale(1.12) translate(-500 -500)">
+      <path d="M245 500 350 364l38 48 54-82 67 82 40-61 53 65 41-42 118 126-147-53-65-47-62 39-78-27-66 43Z" fill="#092b20"/>
+      <path d="m350 364 18 31 20 17-22-7-16 18-4-23-19 15Zm92-34 20 40 27 20-29-8-20 21-1-27-22 16Zm160 44 20 30 19 15-25-7-15 18-1-20-17 12Zm-86 44 18 23 18 9-21-3-12 15-1-16-17 7Z" fill="#fbf5eb"/>
+      <path d="M254 492q80 28 145 4t130 9q71 28 134 0t108-7" fill="none" stroke="#092b20" stroke-width="5"/>
+      <path d="M245 500 350 364l38 48 54-82 67 82 40-61 53 65 41-42 118 126-147-53-65-47-62 39-78-27-66 43Z" transform="translate(0 1000) scale(1 -1)" fill="#092b20" opacity=".14"/>
+    </g>
+    <g transform="translate(0 1000) scale(1 -1)" opacity=".12">
+      <circle cx="560" cy="245" r="112" fill="#dc6a2c"/>
+      <g stroke="#fbf5eb" stroke-width="3" opacity=".5"><path d="M470 151l26-12m116 18 21-13M446 182l17-8m170 36 16-5M451 286l-18 8m234-73 15-3M493 348l-7 14m125-34 12 12"/></g>
+      <text x="500" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="278" font-weight="700" letter-spacing="-32" fill="#092b20">YR</text>
+      <use href="#eagle" transform="translate(640 145) scale(.85)" fill="#092b20"/>
+    </g>
+    <g fill="none" stroke="#092b20" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 625c46-27 91-27 137 0s91 27 137 0 91-27 137 0 91 27 137 0 91-27 137 0 91 27 137 0"/>
+      <path d="M110 692c43 24 87 24 130 0s87-24 130 0 87 24 130 0 87-24 130 0 87 24 130 0 87-24 130 0"/>
+      <path d="M150 760c47-25 95-25 142 0s95 25 142 0 95-25 142 0 95 25 142 0 95-25 142 0"/>
+    </g>
+  </g>
+</svg>

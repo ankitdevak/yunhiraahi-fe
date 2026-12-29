@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+<title id="title">YunHiRaahi circular travel logo — light version</title>
+<desc id="desc">Editable vector badge with YR monogram, sun, mountains, winding road, pines, tent, campfire, YunHiRaahi wordmark, Safar Jaari Hai tagline, arrows and compass.</desc>
+<defs>
+ <clipPath id="badge"><circle cx="500" cy="500" r="438"/></clipPath>
+ <path id="wordarc" d="M205 746 Q500 720 795 746"/>
+</defs>
+<circle cx="500" cy="500" r="480" fill="#fbf5eb"/>
+<circle cx="500" cy="500" r="452" fill="none" stroke="#092b20" stroke-width="7"/>
+<circle cx="500" cy="500" r="434" fill="none" stroke="#dc6a2c" stroke-width="3"/>
+<circle cx="500" cy="500" r="414" fill="none" stroke="#092b20" stroke-width="2" stroke-dasharray="7 13" opacity=".72"/>
+<g clip-path="url(#badge)">
+ <!-- orange sun and distressed sun rays -->
+ <circle cx="560" cy="245" r="112" fill="#dc6a2c"/>
+ <g stroke="#fbf5eb" stroke-width="3" opacity=".5"><path d="M470 151l26-12m116 18 21-13M446 182l17-8m170 36 16-5M451 286l-18 8m234-73 15-3M493 348l-7 14m125-34 12 12"/></g>
+ <!-- YR monogram -->
+ <text x="500" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="244" font-weight="700" letter-spacing="-28" fill="#092b20">YR</text>
+ <!-- mountain range -->
+ <path d="M245 500 350 364l38 48 54-82 67 82 40-61 53 65 41-42 118 126-147-53-65-47-62 39-78-27-66 43Z" fill="#092b20"/>
+ <path d="m350 364 18 31 20 17-22-7-16 18-4-23-19 15Zm92-34 20 40 27 20-29-8-20 21-1-27-22 16Zm160 44 20 30 19 15-25-7-15 18-1-20-17 12Zm-86 44 18 23 18 9-21-3-12 15-1-16-17 7Z" fill="#fbf5eb"/>
+ <!-- mountain foothills -->
+ <path d="M254 492q80 28 145 4t130 9q71 28 134 0t108-7" fill="none" stroke="#092b20" stroke-width="5"/>
+ <!-- winding road -->
+ <path d="M452 452q-30 35 30 56t65 48q7 20-57 35t-36 46q11 25 83 34t28 48q-15 30-5 61" fill="none" stroke="#092b20" stroke-width="42" stroke-linecap="round"/>
+ <path d="M452 452q-30 35 30 56t65 48q7 20-57 35t-36 46q11 25 83 34t28 48q-15 30-5 61" fill="none" stroke="#fbf5eb" stroke-width="29" stroke-linecap="round"/>
+ <!-- pines -->
+ <g fill="#092b20" transform="translate(145 592) scale(0.92)">
+      <path d="M0,-54 L-5,-39 -2,-41 -9,-29 -5,-31 -13,-18 -8,-20 -16,-7 -7,-9 -12,0 12,0 7,-9 16,-7 8,-20 13,-18 5,-31 9,-29 2,-41 5,-39Z"/>
+      <path d="M-3,0H3V10H-3Z"/></g><g fill="#092b20" transform="translate(205 604) scale(0.72)">
+      <path d="M0,-54 L-5,-39 -2,-41 -9,-29 -5,-31 -13,-18 -8,-20 -16,-7 -7,-9 -12,0 12,0 7,-9 16,-7 8,-20 13,-18 5,-31 9,-29 2,-41 5,-39Z"/>
+      <path d="M-3,0H3V10H-3Z"/></g><g fill="#092b20" transform="translate(255 606) scale(0.59)">
+      <path d="M0,-54 L-5,-39 -2,-41 -9,-29 -5,-31 -13,-18 -8,-20 -16,-7 -7,-9 -12,0 12,0 7,-9 16,-7 8,-20 13,-18 5,-31 9,-29 2,-41 5,-39Z"/>
+      <path d="M-3,0H3V10H-3Z"/></g>
+ <g fill="#092b20" transform="translate(823 585) scale(0.94)">
+      <path d="M0,-54 L-5,-39 -2,-41 -9,-29 -5,-31 -13,-18 -8,-20 -16,-7 -7,-9 -12,0 12,0 7,-9 16,-7 8,-20 13,-18 5,-31 9,-29 2,-41 5,-39Z"/>
+      <path d="M-3,0H3V10H-3Z"/></g><g fill="#092b20" transform="translate(765 605) scale(0.72)">
+      <path d="M0,-54 L-5,-39 -2,-41 -9,-29 -5,-31 -13,-18 -8,-20 -16,-7 -7,-9 -12,0 12,0 7,-9 16,-7 8,-20 13,-18 5,-31 9,-29 2,-41 5,-39Z"/>
+      <path d="M-3,0H3V10H-3Z"/></g><g fill="#092b20" transform="translate(710 612) scale(0.58)">
+      <path d="M0,-54 L-5,-39 -2,-41 -9,-29 -5,-31 -13,-18 -8,-20 -16,-7 -7,-9 -12,0 12,0 7,-9 16,-7 8,-20 13,-18 5,-31 9,-29 2,-41 5,-39Z"/>
+      <path d="M-3,0H3V10H-3Z"/></g>
+ <!-- ground strokes -->
+ <g fill="none" stroke="#092b20" stroke-width="3" stroke-linecap="round"><path d="M119 610l33-5m28 17 27-3m-62 22 21-3m536-24 36-4m-9 28 43-4m-15 20 27-2"/></g>
+ <!-- tent -->
+ <path d="m282 604 54-86 69 86Z" fill="#dc6a2c" stroke="#092b20" stroke-width="6" stroke-linejoin="round"/>
+ <path d="m336 518 7 86m0-54 28 54" fill="none" stroke="#092b20" stroke-width="5"/>
+ <path d="m289 594 38-61 7 70Z" fill="#fbf5eb" opacity=".22"/>
+ <!-- campfire -->
+ <path d="M439 596q-18-27 4-46 0 18 13 20 0-25 20-37-5 25 8 35 12 12 2 28Z" fill="#dc6a2c" stroke="#092b20" stroke-width="4"/>
+ <path d="m438 601 39 8m-33-17 34 21" stroke="#092b20" stroke-width="5" stroke-linecap="round"/>
+</g>
+<!-- brand name, live editable script text -->
+<text x="500" y="756" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-style="italic" font-size="91" font-weight="600" letter-spacing="-3" fill="#092b20">YunHiRaahi</text>
+<!-- tagline and arrow ornaments -->
+<g fill="none" stroke="#092b20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M235 803h100m330 0h100m-430-8 10 8-10 8m-15-8 10 8-10 8m445-16 10 8-10 8m-15-8 10 8-10 8"/>
+ <circle cx="347" cy="803" r="4" fill="#092b20"/><circle cx="653" cy="803" r="4" fill="#092b20"/>
+</g>
+<text x="500" y="812" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="7" fill="#dc6a2c">SAFAR JAARI HAI...</text>
+<!-- compass rose -->
+<g transform="translate(500 884)" fill="#092b20" stroke="#092b20" stroke-width="2">
+ <path d="M0-42 8-7 0-12-8-7ZM0 42-8 7 0 12 8 7ZM-42 0-7-8-12 0-7 8ZM42 0 7 8 12 0 7-8Z"/>
+ <path d="M0-28 4 0 0 28-4 0ZM-28 0 0-4 28 0 0 4Z" fill="#dc6a2c"/>
+ <circle r="7" fill="#dc6a2c"/>
+</g>
+<path d="M365 884h82m106 0h82" stroke="#092b20" stroke-width="3"/>
+<circle cx="455" cy="884" r="4" fill="#092b20"/><circle cx="545" cy="884" r="4" fill="#092b20"/>
+</svg>
