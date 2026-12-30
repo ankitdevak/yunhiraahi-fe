@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
+import { absoluteUrl, pageMetadata } from '@/lib/site';
+import JsonLd, { breadcrumbSchema, ORG_ID } from '@/components/JsonLd';
 import Link from 'next/link';
+import CoverImage from '@/components/CoverImage';
 import Image from 'next/image';
 import Arrow from '@/components/Arrow';
 import SiteHeader from '@/components/SiteHeader';
 import BrandLogo from '@/components/BrandLogo';
 
-export const metadata: Metadata = {
-  title: 'Sangla Holi 2027 | YunHiRaahi',
-  description: 'A five-day Sangla Holi journey, 20-24 March 2027, with local culture, six seats, Chandigarh transfers, meals and cozy dorm stays.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Sangla Holi 2027: Kinnaur Trip from Chandigarh',
+  description: 'Celebrate Holi in Sangla, Kinnaur on 20–24 March 2027. 5-day small-group trip from Chandigarh via Kalpa, with cozy stay, breakfast & dinner. From ₹14,999.',
+  path: '/journeys/sangla-holi-2027',
+  keywords: ['Sangla Holi 2027', 'Holi in Himachal', 'Kinnaur Holi festival', 'Sangla trip from Chandigarh', 'Kalpa Sangla tour', 'Holi trip 2027'],
+});
 
 const moments = [
   { src: '/assets/images/sangla-2027/morning-cloudbreak.jpg', alt: 'Clouds lift over a wooded Himalayan valley', caption: 'A morning above the clouds' },
@@ -17,7 +22,6 @@ const moments = [
   { src: '/assets/images/sangla-2027/apples-on-the-tree.jpg', alt: 'Ripe apples hanging among green leaves', caption: 'Apple country, up close' },
   { src: '/assets/images/sangla-2027/picking-an-apple.jpg', alt: 'A traveler reaches for an apple in an orchard', caption: 'A hands-on orchard moment' },
   { src: '/assets/images/sangla-2027/roadside-transfer-stop.jpg', alt: 'A roadside stop on the mountain journey', caption: 'The road into the valley' },
-  { src: '/assets/images/sangla-2027/fruit-break-with-a-view.jpg', alt: 'Fresh fruit shared during a mountain break', caption: 'A simple break with a view' },
   { src: '/assets/images/sangla-2027/snowy-peak-and-village.jpg', alt: 'A snow-covered peak rising above the village', caption: 'Village life beneath the peaks' },
   { src: '/assets/images/sangla-2027/apple-orchard.jpg', alt: 'Rows of apple trees on the mountain slope', caption: 'The orchards around Sangla' },
   { src: '/assets/images/sangla-2027/orchard-beneath-the-peaks.jpg', alt: 'Apple trees with a snowy Himalayan ridge beyond', caption: 'Orchards and high mountains' },
@@ -27,13 +31,44 @@ const moments = [
   { src: '/assets/images/sangla-2027/sangla-holi-ai-illustration.jpg', alt: 'AI-generated illustrative scene of a colorful Sangla Holi gathering with Himalayan mountains behind the village', caption: 'An AI-made festival illustration' },
 ];
 
+const tripSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  '@id': absoluteUrl('/journeys/sangla-holi-2027#trip'),
+  name: 'Sangla Holi 2027 — 5-day small-group trip to Kinnaur',
+  description: 'A five-day small-group journey from Chandigarh to Kalpa and Sangla in Kinnaur, Himachal Pradesh, to join the local Sangla Holi celebration on 20–24 March 2027. Cozy mixed dorm stay, breakfast and dinner included, six seats.',
+  url: absoluteUrl('/journeys/sangla-holi-2027'),
+  image: [absoluteUrl('/og/yunhiraahi-og.jpg'), absoluteUrl('/assets/images/sangla-2027/orchard-beneath-the-peaks.jpg')],
+  touristType: ['Culture lovers', 'Festival travellers', 'Small groups', 'Mountain travellers'],
+  provider: { '@id': ORG_ID },
+  itinerary: {
+    '@type': 'ItemList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, item: { '@type': 'Place', name: 'Chandigarh ISBT 43', description: 'Day 1, 20 March 2027: meet at Chandigarh ISBT 43 and travel to Kalpa.' } },
+      { '@type': 'ListItem', position: 2, item: { '@type': 'TouristDestination', name: 'Kalpa, Kinnaur', description: 'Day 2, 21 March 2027: local sightseeing in Kalpa, then on to Sangla.' } },
+      { '@type': 'ListItem', position: 3, item: { '@type': 'TouristDestination', name: 'Sangla, Kinnaur, Himachal Pradesh', description: '22–23 March 2027: the Sangla Holi celebration with local hosts.' } },
+      { '@type': 'ListItem', position: 4, item: { '@type': 'Place', name: 'Chandigarh ISBT 43', description: 'Day 5, 24 March 2027: return drop-off in Chandigarh.' } },
+    ],
+  },
+  offers: {
+    '@type': 'Offer',
+    price: 14999,
+    priceCurrency: 'INR',
+    availability: 'https://schema.org/LimitedAvailability',
+    url: absoluteUrl('/contact'),
+    seller: { '@id': ORG_ID },
+    description: 'Starting price per person. Early-bird and group discounts available.',
+  },
+};
+
 export default function SanglaHoliPage() {
   return (
     <main className="journey-page" id="top">
-      <SiteHeader cta="Ask about the trip" />
+      <JsonLd data={[tripSchema, breadcrumbSchema([{ name: 'Sangla Holi 2027', path: '/journeys/sangla-holi-2027' }])]} />
+      <SiteHeader active="Journeys" cta="Ask about the trip" ctaHref="/contact?trip=sangla-holi-2027#enquiry-form" />
 
       <section className="journey-hero">
-        <div className="journey-hero-photo" />
+        <CoverImage className="journey-hero-photo" src="/assets/images/sangla-2027/sangla-holi-ai-illustration.jpg" priority />
         <div className="journey-hero-shade" />
         <div className="journey-hero-content">
           <p className="journey-breadcrumb"><Link href="/">HOME</Link><span> / </span><Link href="/#journeys">JOURNEYS</Link><span> / </span>SANGLA</p>
@@ -129,7 +164,7 @@ export default function SanglaHoliPage() {
       </section>
 
       <section className="journey-shaping">
-        <div className="journey-shaping-image" />
+        <CoverImage className="journey-shaping-image" src="/assets/images/22D4A88E-400E-4F9B-A1F6-02AEA9E4A8C2_4_5005_c.jpeg" sizes="(max-width: 640px) 100vw, 58vw" />
         <div className="journey-shaping-shade" />
         <div className="journey-shaping-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> IN THE MAKING, WITH CARE</p>

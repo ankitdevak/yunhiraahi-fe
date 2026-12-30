@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import JsonLd, { breadcrumbSchema } from '@/components/JsonLd';
 import Link from 'next/link';
+import CoverImage from '@/components/CoverImage';
 import Image from 'next/image';
 import Arrow from '@/components/Arrow';
 import SiteHeader from '@/components/SiteHeader';
 import BrandLogo from '@/components/BrandLogo';
 
-export const metadata: Metadata = {
-  title: 'Travel Stories | YunHiRaahi',
-  description: 'Field notes and photo stories from Harshil, Jibhi, Seraj Valley, Lipulekh, Niti, Sissu, Spiti and Sangla.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Himachal & Uttarakhand Travel Stories',
+  description: 'Stories and photos from our trips to Sangla, Chitkul, Kalpa, Spiti, Jibhi and Sissu in Himachal, and Harshil, Gangotri, Lipulekh and Niti in Uttarakhand.',
+  path: '/stories',
+  keywords: ['Himachal travel blog', 'Uttarakhand travel stories', 'Chitkul', 'Spiti travel story', 'Harshil Gangotri trip', 'Adi Kailash Om Parvat', 'Niti valley'],
+});
 
 const stories = [
   { date: 'OCTOBER 2026', place: 'HIMACHAL PRADESH', title: 'Autumn days in Sangla, Chitkul & Kalpa', intro: 'The mornings arrived crisp, the orchards glowed gold, and the peaks seemed to hold the last light for a little longer. We wandered through Sangla and Chitkul, then crossed towards Kalpa with pockets full of apples and a camera full of mountain skies.', folder: 'sangla-2027', image: 'orchard-beneath-the-peaks.jpg', alt: 'Apple orchard beneath autumn peaks near Sangla', tags: ['Sangla', 'Chitkul', 'Kalpa'] },
@@ -21,7 +26,7 @@ const stories = [
 ];
 
 const sharedMoments = [
-  { src: '/assets/images/sangla-2027/48C9FCCA-F5B2-4C1D-86F6-029135FDF541_4_5005_c.jpeg', alt: 'A pan of vegetables cooking over the fire in Sangla', caption: 'A little something coming together' },
+  { src: '/assets/images/0882A142-0ADE-4A2B-BF56-FBD6EB949DF3_1_105_c.jpeg', alt: 'Two travellers preparing a meal together beside a mountain stream', caption: 'A little something coming together' },
   { src: '/assets/images/jibhi-june-2026/4E75C47B-D14F-46F2-992B-762F46FAA695_1_105_c.jpeg', alt: 'Friends sharing a relaxed evening together at the stay in Jibhi', caption: 'The evening finds its own rhythm' },
   { src: '/assets/images/jibhi-june-2026/647ED9A9-61D2-42E0-9251-2644ADC834A4_1_105_c.jpeg', alt: 'A group of travellers gathered in a forest clearing', caption: 'Strangers, then part of the same picture' },
   { src: '/assets/images/niti-may-2025/AB911223-C5B3-4E6F-80FF-F4E6BCE145A0_1_105_c.jpeg', alt: 'A plate of food with snowy Niti Valley peaks in the distance', caption: 'Lunch with a view we still talk about' },
@@ -29,9 +34,10 @@ const sharedMoments = [
 
 export default function StoriesPage() {
   return <main className="stories-page" id="top">
-    <SiteHeader active="Stories" />
+    <JsonLd data={breadcrumbSchema([{ name: 'Stories', path: '/stories' }])} />
+    <SiteHeader active="Stories" cta="See Sangla Holi 2027" ctaHref="/journeys/sangla-holi-2027" />
     <section className="stories-hero">
-      <div className="stories-hero-image" />
+      <CoverImage className="stories-hero-image" src="/assets/images/8155E6E2-C455-43C2-8CD1-B03C8BB97084_1_105_c.jpeg" priority />
       <div className="stories-hero-shade" />
       <div className="stories-hero-content">
         <p className="journey-breadcrumb"><Link href="/">HOME</Link><span> / </span>STORIES</p>
@@ -49,12 +55,12 @@ export default function StoriesPage() {
         <div className="stories-section-heading"><div><p className="eyebrow dark-eyebrow"><span className="eyebrow-line dark" /> NOTES FROM THE ROAD</p><h2>Collected along <em>the way.</em></h2></div><span>LATEST FIRST · 07 JOURNEYS</span></div>
       <div className="stories-timeline">{stories.map((story, index) => <article className="timeline-story" key={story.title}>
         <div className="timeline-date"><span>{story.date}</span><i aria-hidden="true" /></div>
-        <div className="timeline-story-card"><div className="travel-story-image"><Image src={`/assets/images/${story.folder}/${story.image}`} alt={story.alt} fill sizes="(max-width: 680px) 88vw, (max-width: 980px) 76vw, 42vw" quality={90} priority={index === 0} loading={index === 0 ? undefined : 'lazy'} /></div>
+        <div className="timeline-story-card"><div className="travel-story-image"><Image src={`/assets/images/${story.folder}/${story.image}`} alt={story.alt} fill sizes="(max-width: 680px) 88vw, (max-width: 980px) 76vw, 42vw" quality={75} priority={index === 0} loading={index === 0 ? undefined : 'lazy'} /></div>
         <div className="travel-story-copy"><p className="story-category">{story.place}</p><h3>{story.title}</h3><p className="travel-story-intro">{story.intro}</p><div className="story-tags">{story.tags.map(tag => <span key={tag}>{tag}</span>)}</div><span className="timeline-index">FIELD NOTE · {String(index + 1).padStart(2, '0')}</span></div></div>
       </article>)}</div>
     </section>
 
-    <section className="shared-moments section-pad"><div className="shared-moments-heading"><div><p className="eyebrow dark-eyebrow"><span className="eyebrow-line dark" /> A FEW FAVOURITE IN-BETWEEN MOMENTS</p><h2>Good food. Good people.<br /><em>No rush to be anywhere.</em></h2></div><p>Sometimes the view is the reason we stop. Sometimes someone starts chopping vegetables, tea gets passed around, and the best part of the day happens right there.</p></div><div className="shared-moments-grid">{sharedMoments.map((moment, index) => <figure key={moment.src}><div><Image src={moment.src} alt={moment.alt} fill sizes="(max-width: 640px) 86vw, (max-width: 900px) 42vw, 24vw" quality={88} loading="lazy" /></div><figcaption><span>0{index + 1}</span>{moment.caption}</figcaption></figure>)}</div></section>
+    <section className="shared-moments section-pad"><div className="shared-moments-heading"><div><p className="eyebrow dark-eyebrow"><span className="eyebrow-line dark" /> A FEW FAVOURITE IN-BETWEEN MOMENTS</p><h2>Good food. Good people.<br /><em>No rush to be anywhere.</em></h2></div><p>Sometimes the view is the reason we stop. Sometimes someone starts chopping vegetables, tea gets passed around, and the best part of the day happens right there.</p></div><div className="shared-moments-grid">{sharedMoments.map((moment, index) => <figure key={moment.src}><div><Image src={moment.src} alt={moment.alt} fill sizes="(max-width: 640px) 86vw, (max-width: 900px) 42vw, 24vw" quality={75} loading="lazy" /></div><figcaption><span>0{index + 1}</span>{moment.caption}</figcaption></figure>)}</div></section>
 
     <section className="stories-close"><p className="eyebrow"><span className="eyebrow-line" /> KEEP FOLLOWING THE ROAD</p><h2>The next story<br /><em>could be yours.</em></h2><p>Find a journey that feels right, or just say hello. There’s always room for one more conversation.</p><Link className="button button-light" href="/contact">Come along <Arrow diagonal /></Link></section>
     <footer className="stories-footer"><BrandLogo tone="reverse" className="stories-footer-brand" /><span>© 2026 · ALL GOOD THINGS TAKE THE LONG WAY</span><Link href="#top">BACK TO THE TOP ↑</Link></footer>

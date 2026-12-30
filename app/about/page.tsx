@@ -1,28 +1,33 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import JsonLd, { breadcrumbSchema } from '@/components/JsonLd';
 import Link from 'next/link';
+import CoverImage from '@/components/CoverImage';
 import Image from 'next/image';
 import Arrow from '@/components/Arrow';
 import SiteHeader from '@/components/SiteHeader';
 import BrandLogo from '@/components/BrandLogo';
 
-export const metadata: Metadata = {
-  title: 'Our Story | YunHiRaahi',
-  description: 'Meet the idea behind YunHiRaahi: slower Himalayan journeys shaped by local people, everyday stories, culture, and thoughtful comfort.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'About Us: Slow, Small-Group Himalayan Travel',
+  description: 'YunHiRaahi plans small-group trips in Himachal and Uttarakhand, shaped around local people, stories, culture and thoughtful comfort. Meet the raahis behind them.',
+  path: '/about',
+});
 
 const moments = [
   { src: '/assets/images/sunset-mountain-pause.jpg', alt: 'A traveler sits among Himalayan cedars at sunset', caption: 'A pause to take it all in' },
-  { src: '/assets/images/sangla-2027/apple-orchard.jpg', alt: 'Apple trees growing beneath the mountains near Sangla', caption: 'A little time in apple country' },
+  { src: '/assets/images/FF0C4859-E82D-4AD5-88EC-0F7C8F1C500D_1_105_c.jpeg', alt: 'A traveller stacking stones beside a rushing mountain river', caption: 'A quiet minute by the river' },
   { src: '/assets/images/F433115F-8E06-41D3-82D1-A8A89B6FAFF7_1_105_c.jpeg', alt: 'A traveler prepares a meal outdoors with fresh ingredients', caption: 'Getting a meal ready together' },
 ];
 
 export default function AboutPage() {
   return (
     <main className="journey-page about-page" id="top">
-      <SiteHeader active="Our story" cta="Come along" />
+      <JsonLd data={breadcrumbSchema([{ name: 'Our story', path: '/about' }])} />
+      <SiteHeader active="Our story" cta="See Sangla Holi 2027" ctaHref="/journeys/sangla-holi-2027" />
 
       <section className="journey-hero about-hero">
-        <div className="journey-hero-photo about-hero-photo" />
+        <CoverImage className="journey-hero-photo about-hero-photo" src="/assets/images/sunset-mountain-pause.jpg" priority />
         <div className="journey-hero-shade" />
         <div className="journey-hero-content">
           <p className="journey-breadcrumb"><Link href="/">HOME</Link><span> / </span>OUR STORY</p>
@@ -43,7 +48,7 @@ export default function AboutPage() {
           <Link className="text-link" href="/#journeys">Find a journey <Arrow /></Link>
         </div>
         <figure className="about-origin-image">
-          <Image src="/assets/images/sangla-2027/balcony-and-mountain-view.jpg" alt="A traveler taking in a quiet mountain view from the stay" fill sizes="(max-width: 800px) 86vw, 42vw" />
+          <Image src="/assets/images/DEF99F55-0AC0-4AE8-B5E7-A3327D8C586E_1_105_c.jpeg" alt="A traveller sitting on a hillside, looking out over the valley" fill sizes="(max-width: 800px) 86vw, 42vw" style={{ objectFit: 'cover', objectPosition: '18% center' }} />
           <figcaption>A QUIET MORNING IN THE VALLEY</figcaption>
         </figure>
       </section>

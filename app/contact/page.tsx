@@ -1,22 +1,27 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import JsonLd, { breadcrumbSchema } from '@/components/JsonLd';
 import Link from 'next/link';
+import CoverImage from '@/components/CoverImage';
 import Image from 'next/image';
 import Arrow from '@/components/Arrow';
 import SiteHeader from '@/components/SiteHeader';
 import BrandLogo from '@/components/BrandLogo';
 import EnquiryForm from '@/components/EnquiryForm';
 
-export const metadata: Metadata = {
-  title: 'Contact & Book | YunHiRaahi',
-  description: 'Ask about the five-day Sangla Holi 2027 journey. Six seats, Chandigarh ISBT 43 pickup and drop, cozy stay, breakfast and dinner.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact & Book the Sangla Holi 2027 Trip',
+  description: 'Enquire about the 5-day Sangla Holi 2027 trip to Kinnaur: 6 seats, Chandigarh ISBT 43 pickup, cozy stay, meals included. Call or WhatsApp +91 85955 77908.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return <main className="journey-page contact-page" id="top">
+    <JsonLd data={breadcrumbSchema([{ name: 'Contact', path: '/contact' }])} />
     <SiteHeader active="Contact" cta="Plan your place" />
 
     <section className="contact-hero">
-      <div className="contact-hero-photo" /><div className="contact-hero-shade" />
+      <CoverImage className="contact-hero-photo" src="/assets/images/10B2EE33-B6DD-4C0A-820D-E50B5EE887D3_1_105_c.jpeg" priority /><div className="contact-hero-shade" />
       <div className="contact-hero-content">
         <p className="journey-breadcrumb"><Link href="/">HOME</Link><span> / </span>CONTACT & BOOK</p>
         <p className="eyebrow"><span className="eyebrow-line" /> A SMALL GROUP · A BIG HELLO</p>
