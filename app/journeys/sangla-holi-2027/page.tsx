@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { absoluteUrl, pageMetadata } from '@/lib/site';
 import JsonLd, { breadcrumbSchema, ORG_ID } from '@/components/JsonLd';
+import CarouselControls from '@/components/CarouselControls';
 import Link from 'next/link';
 import CoverImage from '@/components/CoverImage';
 import Image from 'next/image';
@@ -72,16 +73,16 @@ export default function SanglaHoliPage() {
         <div className="journey-hero-shade" />
         <div className="journey-hero-content">
           <p className="journey-breadcrumb"><Link href="/">HOME</Link><span> / </span><Link href="/#journeys">JOURNEYS</Link><span> / </span>SANGLA</p>
-          <p className="eyebrow"><span className="eyebrow-line" /> A YUNHIRAahi JOURNEY · HIMACHAL PRADESH</p>
+          <p className="eyebrow"><span className="eyebrow-line" /> A YunHiRaahi JOURNEY · HIMACHAL PRADESH</p>
           <h1>Sangla<br /><em>Holi 2027</em></h1>
           <p className="journey-hero-copy">Experience Sangla’s four-day Holi celebration, local life and mountain scenery with a small group of six, Chandigarh transfers and thoughtful comforts along the way.</p>
           <div className="journey-hero-actions"><Link className="button button-light" href="#trip-plan">View the trip plan <Arrow /></Link><a className="journey-hero-download" href="/downloads/sangla-holi-2027-trip-guide.pdf" download>Download detailed PDF <Arrow diagonal /></a></div>
-          <div className="journey-facts">
-            <span><b>WHEN</b>20-24 March 2027</span>
-            <span><b>PICKUP & DROP</b>Chandigarh ISBT 43</span>
-            <span><b>GROUP</b>6 seats</span>
-            <span><b>PRICE FROM</b>₹14,999 per person<br />Early-bird & group discounts</span>
-          </div>
+          <dl className="journey-facts" aria-label="Trip at a glance">
+            <div><dt>WHEN</dt><dd><strong>20–24 March 2027</strong></dd></div>
+            <div><dt>PICKUP & DROP</dt><dd><strong>Chandigarh ISBT 43</strong></dd></div>
+            <div><dt>GROUP</dt><dd><strong>6 seats</strong></dd></div>
+            <div className="journey-fact-price"><dt>PRICE FROM</dt><dd><strong>₹14,999 <small>per person</small></strong><small>Early-bird & group discounts</small></dd></div>
+          </dl>
         </div>
         <div className="journey-hero-caption"><span>THE HIMALAYAS, EXPERIENCED MORE CLOSELY</span><span>AI-GENERATED FESTIVAL ILLUSTRATION</span></div>
       </section>
@@ -119,19 +120,22 @@ export default function SanglaHoliPage() {
         <p className="journey-itinerary-note">The Sangla festival calendar is set locally. The 20-24 March plan includes a first night in Kalpa, local sightseeing before the drive to Sangla on 21 March, and Holi in Sangla on 23 March; exact event dates, the surprise local experience, cooking arrangements, and bonfire/storytelling depend on available time, road conditions, host availability, weather, safety, and permissions. Confirm the local program before opening bookings.</p>
       </section>
 
-      <section className="journey-values" id="traveller-policy">
+      <section className="journey-values journey-policy" id="traveller-policy" aria-labelledby="traveller-policy-title">
         <div className="journey-values-heading">
+          <div>
           <p className="eyebrow dark-eyebrow"><span className="eyebrow-line dark" /> A SHARED TRAVEL CODE</p>
-          <h2>Good company makes<br /><em>the journey safer.</em></h2>
+          <p className="policy-badge"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg> PLEASE READ BEFORE YOU BOOK</p>
+          <h2 id="traveller-policy-title">Good company makes<br /><em>the journey safer.</em></h2>
+          </div>
           <p>Everyone deserves to feel safe, respected, and at ease throughout the trip. Please follow the trip leader’s safety guidance, respect personal boundaries and privacy, and help keep shared spaces comfortable for all.</p>
         </div>
         <div className="journey-values-grid">
           <article><span>01</span><h3>Respect one another</h3><p>Harassment, bullying, discrimination, unwanted contact, intimidation, fighting, threats, or repeated disruption are not acceptable.</p></article>
           <article><span>02</span><h3>Protect the group</h3><p>Follow the trip leader’s directions and local safety rules. Do not put co-travellers, hosts, or yourself at risk or damage property.</p></article>
-          <article><span>03</span><h3>Serious misconduct</h3><p>Concerns will be reviewed promptly. Serious safety threats may require immediate protective action; serious or repeated misconduct can end a traveller’s trip.</p></article>
-          <article><span>04</span><h3>Removal from the trip</h3><p>A traveller removed for serious misconduct receives no refund for the trip or unused portion, to the extent permitted by applicable law. Any onward travel and accommodation costs are the traveller’s responsibility.</p></article>
+          <article className="policy-important"><span>03 <b>IMPORTANT</b></span><h3>Serious misconduct</h3><p>Concerns will be reviewed promptly. Serious safety threats may require immediate protective action; serious or repeated misconduct can end a traveller’s trip.</p></article>
+          <article className="policy-important"><span>04 <b>IMPORTANT</b></span><h3>Removal from the trip</h3><p>A traveller removed for serious misconduct receives no refund for the trip or unused portion, to the extent permitted by applicable law. Any onward travel and accommodation costs are the traveller’s responsibility.</p></article>
         </div>
-        <p className="journey-itinerary-note">If there is an urgent safety concern, tell the trip leader as soon as it is safe to do so. YunHiRaahi may contact local authorities where necessary.</p>
+        <p className="policy-callout"><span aria-hidden="true">!</span><span><b>Urgent safety concern?</b> Tell the trip leader as soon as it is safe to do so. YunHiRaahi may contact local authorities where necessary.</span></p>
       </section>
 
       <section className="journey-values">
@@ -152,14 +156,15 @@ export default function SanglaHoliPage() {
           <div><p className="eyebrow dark-eyebrow"><span className="eyebrow-line dark" /> REAL MOMENTS FROM THE ROAD</p><h2>It’s the little things<br /><em>you carry home.</em></h2></div>
           <p>See moments from your travels alongside photographs of past Sangla Holi celebrations and an AI-made scene that imagines the festival atmosphere.</p>
         </div>
-        <div className="journey-moments-grid">
+        <div className="journey-moments-grid" id="journey-moments-track" role="region" aria-roledescription="carousel" aria-label="Moments from Sangla" tabIndex={0}>
           {moments.map((moment, index) => (
             <figure key={moment.src} className={`journey-moment journey-moment-${index + 1}`}>
-              <div className="journey-moment-image"><Image src={moment.src} alt={moment.alt} fill sizes="(max-width: 640px) 88vw, (max-width: 900px) 44vw, 30vw" /></div>
+              <div className="journey-moment-image"><Image src={moment.src} alt={moment.alt} fill sizes="(max-width: 640px) 80vw, (max-width: 900px) 44vw, 30vw" /></div>
               <figcaption><span>0{index + 1}</span>{moment.caption}</figcaption>
             </figure>
           ))}
         </div>
+        <CarouselControls trackId="journey-moments-track" count={moments.length} label="Moments from Sangla" />
         <p className="journey-photo-note">The two 2018 festival photographs are by Piyush Choudhary, via Wikimedia Commons, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>: <a href="https://commons.wikimedia.org/wiki/File:Himachali_people_celebrating_Holi_on_the_streets.jpg" target="_blank" rel="noreferrer">street celebration</a> and <a href="https://commons.wikimedia.org/wiki/File:Himachali_people_covered_in_holi_colours,_dancing._01.jpg" target="_blank" rel="noreferrer">festival dancing</a> (cropped for display). The AI-generated scene is illustrative, not a documentary photograph. Festival timings and activity access will follow the local program.</p>
       </section>
 
@@ -185,7 +190,7 @@ export default function SanglaHoliPage() {
           <p>Go a little further.<br />Come back a little different.</p>
           <div className="footer-contact"><span>FOR NOTES, QUESTIONS & DAYDREAMS</span><a href="mailto:yunhiraahi@gmail.com">yunhiraahi@gmail.com <Arrow diagonal /></a><small><a href="https://yunhiraahi.com" target="_blank" rel="noreferrer">yunhiraahi.com</a> · <a href="https://instagram.com/yunhiraahi" target="_blank" rel="noreferrer">Instagram @yunhiraahi</a> · <a href="https://youtube.com/@yunhiraahi" target="_blank" rel="noreferrer">YouTube @yunhiraahi</a></small></div>
         </div>
-        <div className="footer-bottom"><span>© 2026 YUNHIRAahi · ALL GOOD THINGS TAKE THE LONG WAY</span><div><a href="https://instagram.com/yunhiraahi" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://youtube.com/@yunhiraahi" target="_blank" rel="noreferrer">YouTube ↗</a></div><Link href="#top">BACK TO THE TOP ↑</Link></div>
+        <div className="footer-bottom"><span>© 2026 YunHiRaahi · ALL GOOD THINGS TAKE THE LONG WAY</span><div><a href="https://instagram.com/yunhiraahi" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://youtube.com/@yunhiraahi" target="_blank" rel="noreferrer">YouTube ↗</a></div><Link href="#top">BACK TO THE TOP ↑</Link></div>
       </footer>
     </main>
   );

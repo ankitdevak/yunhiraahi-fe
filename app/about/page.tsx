@@ -74,12 +74,12 @@ export default function AboutPage() {
         </div>
         <div className="about-social-grid">
           <article className="about-social-card">
-            <span>FROM A YUNHIRAahi YOUTUBE SHORT · SOLAN</span>
+            <span>FROM A YunHiRaahi YOUTUBE SHORT · SOLAN</span>
             <h3>A rainy stop.<br /><em>A very good bun tikki.</em></h3>
             <p>We had eaten plenty of bun tikkis in Dehradun. Then, in rainy Solan, a roadside stall and one hot first bite won us over. Sometimes the best food memory comes from the small place you nearly drove past.</p>
           </article>
           <article className="about-social-card about-social-card-dark">
-            <span>WORDS FROM A YUNHIRAahi REEL</span>
+            <span>WORDS FROM A YunHiRaahi REEL</span>
             <blockquote>“Duniya ke saath chal lenge,<br />par khud ko peeche chhod ke nahi.”</blockquote>
             <p>We’ll go along with the world, but we won’t leave ourselves behind. A reminder to travel in a way that still feels like you.</p>
           </article>
@@ -110,7 +110,7 @@ export default function AboutPage() {
           <p>Go a little further.<br />Come back a little different.</p>
           <div className="footer-contact"><span>FOR NOTES, QUESTIONS & DAYDREAMS</span><a href="mailto:yunhiraahi@gmail.com">yunhiraahi@gmail.com <Arrow diagonal /></a><small><a href="https://yunhiraahi.com" target="_blank" rel="noreferrer">yunhiraahi.com</a></small></div>
         </div>
-        <div className="footer-bottom"><span>© 2026 YUNHIRAahi · ALL GOOD THINGS TAKE THE LONG WAY</span><div><a href="https://instagram.com/yunhiraahi" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://youtube.com/@yunhiraahi" target="_blank" rel="noreferrer">YouTube ↗</a></div><Link href="#top">BACK TO THE TOP ↑</Link></div>
+        <div className="footer-bottom"><span>© 2026 YunHiRaahi · ALL GOOD THINGS TAKE THE LONG WAY</span><div><a href="https://instagram.com/yunhiraahi" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://youtube.com/@yunhiraahi" target="_blank" rel="noreferrer">YouTube ↗</a></div><Link href="#top">BACK TO THE TOP ↑</Link></div>
       </footer>
     </main>
   );
